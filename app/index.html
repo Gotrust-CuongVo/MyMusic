@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Background blur -->
+        <div class="background-blur" id="backgroundBlur"></div>
+        
+        <!-- Main content -->
+        <div class="main-content">
+            <!-- Left panel - Now Playing -->
+            <div class="now-playing">
+                <div class="album-art" id="albumArt">
+                    <i class="fas fa-music default-icon"></i>
+                </div>
+                <div class="song-info">
+                    <h1 class="song-title" id="songTitle">Chọn một bài hát</h1>
+                    <p class="song-artist" id="songArtist">---</p>
+                </div>
+                
+                <!-- Progress bar -->
+                <div class="progress-container">
+                    <span class="time" id="currentTime">0:00</span>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress" id="progress"></div>
+                        <div class="progress-handle" id="progressHandle"></div>
+                    </div>
+                    <span class="time" id="duration">0:00</span>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="control-btn" id="shuffleBtn" title="Phát ngẫu nhiên">
+                        <i class="fas fa-shuffle"></i>
+                    </button>
+                    <button class="control-btn" id="prevBtn" title="Bài trước">
+                        <i class="fas fa-backward-step"></i>
+                    </button>
+                    <button class="control-btn play-btn" id="playBtn" title="Phát/Dừng">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn" title="Bài tiếp">
+                        <i class="fas fa-forward-step"></i>
+                    </button>
+                    <button class="control-btn" id="repeatBtn" title="Lặp lại">
+                        <i class="fas fa-repeat"></i>
+                    </button>
+                </div>
+                
+                <!-- Volume -->
+                <div class="volume-container">
+                    <button class="volume-btn" id="volumeBtn">
+                        <i class="fas fa-volume-high"></i>
+                    </button>
+                    <div class="volume-bar" id="volumeBar">
+                        <div class="volume-level" id="volumeLevel"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right panel - Playlist -->
+            <div class="playlist-panel">
+                <div class="playlist-header">
+                    <h2><i class="fas fa-list"></i> Danh sách phát</h2>
+                    <div class="playlist-actions">
+                        <button class="action-btn" id="addFilesBtn" title="Thêm nhạc">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                        <input type="file" id="fileInput" multiple accept="audio/*" hidden>
+                    </div>
+                </div>
+                <div class="playlist" id="playlist">
+                    <!-- Songs will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio element -->
+    <audio id="audio"></audio>
+    
+    <script src="app.js"></script>
+</body>
+</html>
